@@ -188,7 +188,7 @@ convertidor-boost-48v-doble-lazo/
 ## Autoría
 
 - **Luis Alberto Restrepo Bedoya** — líder de proyecto; aplicación, normatividad, control digital y firmware.
-- **Brayan** — etapa de potencia, dimensionamiento y modelado.
+- **Brayan Estiven Hernandez Del Pino** — etapa de potencia, dimensionamiento y modelado.
 
 **Docente:** Juan Pablo Villegas Ceballos
 Institución Universitaria ITM · Facultad de Ingenierías · Departamento de Electrónica y Telecomunicaciones · Medellín, 2026
