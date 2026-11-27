@@ -35,14 +35,14 @@ En una sede rural con un sistema fotovoltaico aislado, el banco de baterías de 
 ## Arquitectura
 
 <p align="center">
-  <img src="docs/img/arquitectura.svg" alt="Diagrama de arquitectura del convertidor Boost con control en doble lazo" width="100%">
+  <img src="arquitectura.svg" alt="Diagrama de arquitectura del convertidor Boost con control en doble lazo" width="100%">
 </p>
 
 El PCB se divide en seis etapas: **potencia**, **disparo y adaptación de nivel**, **habilitación (SD)**, **sensado**, **alimentación auxiliar** (7815/7805) e **interfaz digital** (conector J2).
 
 | Modelo 3D del PCB | Esquemático |
 | --- | --- |
-| ![Modelo 3D](hardware/render/Boost_Converter_3D.png) | ![Esquemático](docs/img/esquematico.png) |
+| ![Modelo 3D](Boost_Converter_3D.png) | ![Esquemático](esquematico.png) |
 
 ### Control en cascada
 
@@ -87,8 +87,8 @@ cd convertidor-boost-48v-doble-lazo
 
 ### 2. Revisar el diseño
 
-1. Abre el esquemático [`hardware/Boost_Converter_sch_v4.pdf`](hardware/Boost_Converter_sch_v4.pdf) y el plano [`hardware/Boost_Converter_bdr_v3.pdf`](hardware/Boost_Converter_bdr_v3.pdf).
-2. Consulta la lista de materiales en [`hardware/BOM.csv`](hardware/BOM.csv) (o `BOM.xlsx`).
+1. Abre el esquemático [`Boost_Converter_sch_v4.pdf`](Boost_Converter_sch_v4.pdf) y el plano [`Boost_Converter_bdr_v3.pdf`](Boost_Converter_bdr_v3.pdf).
+2. Consulta la lista de materiales en [`BOM.csv`](BOM.csv) (o `BOM.xlsx`).
 
 ### 3. Aplicar las modificaciones al PCB antes de energizar
 
@@ -172,19 +172,15 @@ convertidor-boost-48v-doble-lazo/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
-├── docs/
-│   └── img/                         # Imágenes usadas en este README
-│       ├── arquitectura.svg
-│       ├── esquematico.png
-│       └── plano_pcb.png
-└── hardware/
-    ├── Boost_Converter_sch_v4.pdf   # Esquemático (Eagle 9.7)
-    ├── Boost_Converter_bdr_v3.pdf   # Plano de la tarjeta
-    ├── BOM.csv                      # Lista de materiales (legible en GitHub)
-    ├── BOM.xlsx
-    └── render/                      # Modelo 3D del PCB
-        ├── Boost_Converter_3D.png
-        └── Boost_Converter_3D_2.png
+├── arquitectura.svg             # Diagrama de arquitectura
+├── esquematico.png              # Esquemático (imagen para el README)
+├── plano_pcb.png                # Plano de la tarjeta (imagen)
+├── Boost_Converter_sch_v4.pdf   # Esquemático (Eagle 9.7)
+├── Boost_Converter_bdr_v3.pdf   # Plano de la tarjeta
+├── Boost_Converter_3D.png       # Modelo 3D del PCB
+├── Boost_Converter_3D_2.png
+├── BOM.csv                      # Lista de materiales (legible en GitHub)
+└── BOM.xlsx
 ```
 
 ---
