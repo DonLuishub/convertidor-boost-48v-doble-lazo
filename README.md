@@ -4,7 +4,7 @@ Proyecto integrador de **Electrónica de Potencia** — Ingeniería Electrónica
 
 Convertidor DC-DC elevador síncrono montado sobre el PCB estandarizado del curso (`Boost_Converter v4`), con control en cascada (lazo interno de corriente del inductor + lazo externo de tensión), pensado para el **bus DC de 48 V de sistemas solares aislados en sedes educativas rurales de Zonas No Interconectadas (ZNI)** de Colombia.
 
-> **Estado:** diseño, modelado, auditoría del PCB y memoria de cálculo completos. La validación experimental (lazo abierto y cerrado) está en curso; los resultados medidos se agregarán al informe.
+> **Estado:** diseño, modelado, auditoría del PCB y memoria de cálculo completos. La validación experimental (lazo abierto y cerrado) está en curso; los resultados medidos se agregarán a este repositorio.
 
 ---
 
@@ -34,20 +34,9 @@ En una sede rural con un sistema fotovoltaico aislado, el banco de baterías de 
 
 ## Arquitectura
 
-```mermaid
-flowchart LR
-    subgraph Potencia
-        VIN["Fuente DC 18–30 V<br/>(emula banco 24 V)"] --> ACS["ACS712-30A<br/>sensor de i_L"] --> L1["L1 220 µH"] --> SW["Celda síncrona<br/>Q1 (bajo) / Q2 (alto)"] --> C2["C2 22 µF"] --> CARGA["Bus 48 V<br/>carga 38,4 Ω"]
-    end
-    subgraph Control["MCU (STM32G474 / ESP32)"]
-        VREF["V_ref = 48 V"] --> CV["PI de tensión<br/>6 kHz"] -->|"i_L* ≤ 5 A"| CI["PI de corriente<br/>60 kHz"] --> PWM["PWM<br/>d = 1 − D"]
-    end
-    PWM --> LS["Adaptación de nivel<br/>2N7000 (Q4, Q5)"] --> DRV["IR2110<br/>bootstrap"] --> SW
-    EN["LM555 biestable<br/>PULL_ON / PULL_OFF"] -->|SD| DRV
-    ACS -->|OUT_I| CI
-    C2 -->|"DIV_OUT (R3/R4)"| CV
-    VIN -->|"DIV_IN (R1/R2)"| Control
-```
+<p align="center">
+  <img src="docs/img/arquitectura.svg" alt="Diagrama de arquitectura del convertidor Boost con control en doble lazo" width="100%">
+</p>
 
 El PCB se divide en seis etapas: **potencia**, **disparo y adaptación de nivel**, **habilitación (SD)**, **sensado**, **alimentación auxiliar** (7815/7805) e **interfaz digital** (conector J2).
 
@@ -84,7 +73,6 @@ El cero en el semiplano derecho (RHPZ) baja a **3,9 kHz** en el peor caso (V<sub
 - PSIM (simulación del doble lazo).
 - STM32CubeIDE (firmware).
 - Autodesk Eagle/Fusion (opcional, para abrir el diseño del PCB).
-- Microsoft Word o LibreOffice para el informe.
 
 ---
 
@@ -99,9 +87,8 @@ cd convertidor-boost-48v-doble-lazo
 
 ### 2. Revisar el diseño
 
-1. Lee el informe en [`docs/informe/`](docs/informe/): requerimientos, modelo promediado, funciones de transferencia, auditoría del PCB y memoria de cálculo.
-2. Abre el esquemático [`hardware/Boost_Converter_sch_v4.pdf`](hardware/Boost_Converter_sch_v4.pdf) y el plano [`hardware/Boost_Converter_bdr_v3.pdf`](hardware/Boost_Converter_bdr_v3.pdf).
-3. Consulta la lista de materiales en [`hardware/BOM.csv`](hardware/BOM.csv) (o `BOM.xlsx`).
+1. Abre el esquemático [`hardware/Boost_Converter_sch_v4.pdf`](hardware/Boost_Converter_sch_v4.pdf) y el plano [`hardware/Boost_Converter_bdr_v3.pdf`](hardware/Boost_Converter_bdr_v3.pdf).
+2. Consulta la lista de materiales en [`hardware/BOM.csv`](hardware/BOM.csv) (o `BOM.xlsx`).
 
 ### 3. Aplicar las modificaciones al PCB antes de energizar
 
@@ -119,7 +106,7 @@ La auditoría encontró defectos que pueden dañar la tarjeta o anular la parada
 
 ### 4. Configurar el firmware
 
-Puntos clave (pseudocódigo completo en el informe, sección *Implementación*):
+Puntos clave:
 
 - **Inversión del PWM:** la cadena Q4–Q5 hace que el ciclo útil de Q1 sea `D = 1 − d_PWM`. Calcular `CCR = (1 − D) · ARR`.
 - **Arranque seguro:** poner el pin PWM en alto (Q1 apagado) **antes** de habilitar SD.
@@ -174,7 +161,7 @@ G_vd(s) = 96 (1 − s/43636) / (1 + s/43640 + s²/7187²)
 
 ### Resultados experimentales
 
-Pendientes. Se registrarán en el informe: oscilogramas de V<sub>GS</sub>, V<sub>DS</sub>, i<sub>L</sub> y rizado de v<sub>o</sub>; curvas M(D) y η(P<sub>o</sub>) experimentales; y M<sub>p</sub>, t<sub>s</sub> y e<sub>ss</sub> en lazo cerrado.
+Pendientes. Se agregarán a este repositorio: oscilogramas de V<sub>GS</sub>, V<sub>DS</sub>, i<sub>L</sub> y rizado de v<sub>o</sub>; curvas M(D) y η(P<sub>o</sub>) experimentales; y M<sub>p</sub>, t<sub>s</sub> y e<sub>ss</sub> en lazo cerrado.
 
 ---
 
@@ -186,11 +173,10 @@ convertidor-boost-48v-doble-lazo/
 ├── LICENSE
 ├── .gitignore
 ├── docs/
-│   ├── img/                         # Imágenes usadas en este README
-│   │   ├── esquematico.png
-│   │   └── plano_pcb.png
-│   └── informe/
-│       └── Informe_Boost_final.docx # Informe en la plantilla institucional RA
+│   └── img/                         # Imágenes usadas en este README
+│       ├── arquitectura.svg
+│       ├── esquematico.png
+│       └── plano_pcb.png
 └── hardware/
     ├── Boost_Converter_sch_v4.pdf   # Esquemático (Eagle 9.7)
     ├── Boost_Converter_bdr_v3.pdf   # Plano de la tarjeta

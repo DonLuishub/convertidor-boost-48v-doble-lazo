@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 660" width="1110" height="660" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="aP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+    <marker id="aM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="aC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+  </defs>
+
+  <!-- Fondo -->
+  <rect x="0" y="0" width="1110" height="660" rx="16" fill="#ffffff"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#0f172a">Convertidor Boost síncrono 24 V → 48 V · control en doble lazo</text>
+
+  <!-- Bandas -->
+  <rect x="20" y="62" width="1050" height="150" rx="12" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="1056" y="84" font-size="12" font-weight="700" fill="#c2410c" text-anchor="end" letter-spacing="1">ETAPA DE POTENCIA</text>
+  <rect x="20" y="228" width="1050" height="136" rx="12" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="1056" y="250" font-size="12" font-weight="700" fill="#6d28d9" text-anchor="end" letter-spacing="1">DISPARO, HABILITACIÓN Y AUXILIARES</text>
+  <rect x="20" y="380" width="1050" height="170" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="1056" y="402" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="end" letter-spacing="1">CONTROL DIGITAL · MCU STM32G474 / ESP32</text>
+
+  <!-- Fila 1: potencia -->
+  <g font-size="12" fill="#334155" text-anchor="middle">
+    <rect x="40"  y="100" width="130" height="84" rx="10" fill="#ffffff" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="105" y="130" font-size="14" font-weight="700" fill="#0f172a">Fuente DC</text>
+    <text x="105" y="150">18 – 30 V</text>
+    <text x="105" y="167" fill="#64748b">emula banco 24 V</text>
+
+    <rect x="220" y="100" width="130" height="84" rx="10" fill="#ffffff" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="285" y="130" font-size="14" font-weight="700" fill="#0f172a">ACS712-30A</text>
+    <text x="285" y="150">sensor Hall</text>
+    <text x="285" y="167" fill="#64748b">mide i_L</text>
+
+    <rect x="400" y="100" width="130" height="84" rx="10" fill="#ffffff" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="465" y="130" font-size="14" font-weight="700" fill="#0f172a">Inductor L1</text>
+    <text x="465" y="150">220 µH</text>
+    <text x="465" y="167" fill="#64748b">toroidal</text>
+
+    <rect x="580" y="100" width="130" height="84" rx="10" fill="#ffffff" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="645" y="130" font-size="14" font-weight="700" fill="#0f172a">Celda síncrona</text>
+    <text x="645" y="150">Q1 bajo · Q2 alto</text>
+    <text x="645" y="167" fill="#64748b">IRF540N</text>
+
+    <rect x="760" y="100" width="130" height="84" rx="10" fill="#ffffff" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="825" y="130" font-size="14" font-weight="700" fill="#0f172a">Capacitor C2</text>
+    <text x="825" y="150">22 µF</text>
+    <text x="825" y="167" fill="#64748b">poliéster</text>
+
+    <rect x="940" y="100" width="110" height="84" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="995" y="130" font-size="14" font-weight="700" fill="#9a3412">Bus 48 V</text>
+    <text x="995" y="150">60 W</text>
+    <text x="995" y="167" fill="#64748b">carga 38,4 Ω</text>
+  </g>
+  <g stroke="#ea580c" stroke-width="3.5" marker-end="url(#aP)">
+    <line x1="172" y1="142" x2="216" y2="142"/>
+    <line x1="352" y1="142" x2="396" y2="142"/>
+    <line x1="532" y1="142" x2="576" y2="142"/>
+    <line x1="712" y1="142" x2="756" y2="142"/>
+    <line x1="892" y1="142" x2="936" y2="142"/>
+  </g>
+
+  <!-- Fila 2: disparo -->
+  <g font-size="12" fill="#334155" text-anchor="middle">
+    <rect x="400" y="262" width="130" height="80" rx="10" fill="#ffffff" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="465" y="290" font-size="14" font-weight="700" fill="#0f172a">Adaptación</text>
+    <text x="465" y="308">de nivel 3,3 → 15 V</text>
+    <text x="465" y="325" fill="#64748b">2N7000 (Q4, Q5)</text>
+
+    <rect x="580" y="262" width="130" height="80" rx="10" fill="#ffffff" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="645" y="290" font-size="14" font-weight="700" fill="#0f172a">Driver IR2110</text>
+    <text x="645" y="308">alto y bajo</text>
+    <text x="645" y="325" fill="#64748b">bootstrap D6 + C9</text>
+
+    <rect x="760" y="262" width="130" height="80" rx="10" fill="#ffffff" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="825" y="290" font-size="14" font-weight="700" fill="#0f172a">Habilitación</text>
+    <text x="825" y="308">LM555 biestable</text>
+    <text x="825" y="325" fill="#64748b" font-size="10.5">PULL_ON / PULL_OFF</text>
+
+    <rect x="940" y="262" width="110" height="80" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="995" y="290" font-size="13" font-weight="700" fill="#0f172a">Auxiliares</text>
+    <text x="995" y="308">7815 → +15 V</text>
+    <text x="995" y="325">7805 → +5 V</text>
+  </g>
+  <g stroke="#7c3aed" stroke-width="2" fill="none" marker-end="url(#aC)">
+    <line x1="532" y1="302" x2="576" y2="302"/>
+    <line x1="645" y1="260" x2="645" y2="188"/>
+    <line x1="758" y1="302" x2="714" y2="302"/>
+  </g>
+  <g font-size="11.5" font-weight="600" fill="#6d28d9">
+    <text x="554" y="294" text-anchor="middle">HIN</text>
+    <text x="554" y="320" text-anchor="middle">LIN</text>
+    <text x="653" y="228">G1 · G2</text>
+    <text x="736" y="294" text-anchor="middle">SD</text>
+  </g>
+
+  <!-- Fila 3: control -->
+  <g font-size="12" fill="#334155" text-anchor="middle">
+    <rect x="40" y="440" width="130" height="84" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="105" y="468" font-size="14" font-weight="700" fill="#0f172a">PI de tensión</text>
+    <text x="105" y="488">lazo externo</text>
+    <text x="105" y="505" fill="#64748b">6 kHz · fc 500 Hz</text>
+
+    <rect x="220" y="440" width="130" height="84" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="285" y="468" font-size="14" font-weight="700" fill="#0f172a">PI de corriente</text>
+    <text x="285" y="488">lazo interno</text>
+    <text x="285" y="505" fill="#64748b">60 kHz · fc 6 kHz</text>
+
+    <rect x="400" y="440" width="130" height="84" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="465" y="468" font-size="14" font-weight="700" fill="#0f172a">Modulador PWM</text>
+    <text x="465" y="488">60 kHz</text>
+    <text x="465" y="505" fill="#64748b">d_PWM = 1 − D</text>
+
+    <rect x="580" y="440" width="310" height="84" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="735" y="468" font-size="14" font-weight="700" fill="#0f172a">Protecciones por firmware</text>
+    <text x="735" y="488">i_L &gt; 5,5 A · V_o &gt; 57 V · V_in &lt; 17 V</text>
+    <text x="735" y="505" fill="#64748b">→ PWM en alto y SD apagado</text>
+  </g>
+  <g stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#aM)">
+    <line x1="172" y1="482" x2="216" y2="482"/>
+    <line x1="352" y1="482" x2="396" y2="482"/>
+    <line x1="465" y1="438" x2="465" y2="346"/>
+  </g>
+  <g font-size="11.5" font-weight="600" fill="#1d4ed8">
+    <text x="194" y="474" text-anchor="middle">i_L*</text>
+    <text x="374" y="474" text-anchor="middle">D</text>
+    <text x="473" y="400">PWM</text>
+  </g>
+
+  <!-- Referencia -->
+  <g>
+    <rect x="58" y="408" width="94" height="22" rx="11" fill="#1d4ed8"/>
+    <text x="105" y="423" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">V_ref = 48 V</text>
+    <line x1="105" y1="430" x2="105" y2="436" stroke="#1d4ed8" stroke-width="2" marker-end="url(#aM)"/>
+  </g>
+
+  <!-- Realimentaciones -->
+  <g stroke="#2563eb" stroke-width="2" fill="none" stroke-dasharray="7 5">
+    <polyline points="285,186 285,436" marker-end="url(#aM)"/>
+    <polyline points="1050,142 1084,142 1084,590 105,590 105,528" marker-end="url(#aM)"/>
+  </g>
+  <g font-size="11.5" font-weight="600" fill="#1d4ed8">
+    <text x="293" y="300">i_L medida</text>
+    <text x="293" y="316" font-weight="400" fill="#475569">OUT_I · 66 mV/A</text>
+    <text x="594" y="582" text-anchor="middle">V_o medida · divisor R3/R4 (DIV_OUT) · 100 kΩ / 5,1 kΩ</text>
+  </g>
+
+  <!-- Leyenda -->
+  <g font-size="12" fill="#475569">
+    <line x1="40" y1="630" x2="74" y2="630" stroke="#ea580c" stroke-width="3.5"/>
+    <text x="82" y="634">Flujo de potencia</text>
+    <line x1="220" y1="630" x2="254" y2="630" stroke="#7c3aed" stroke-width="2"/>
+    <text x="262" y="634">Señales de mando</text>
+    <line x1="400" y1="630" x2="434" y2="630" stroke="#2563eb" stroke-width="2"/>
+    <text x="442" y="634">Señales de control</text>
+    <line x1="580" y1="630" x2="614" y2="630" stroke="#2563eb" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="622" y="634">Realimentación (sensado)</text>
+  </g>
+</svg>
