@@ -1,0 +1,63 @@
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Office: archivos temporales y de bloqueo ---
+~$*
+*.tmp
+.~lock.*#
+
+# --- MATLAB / Simulink ---
+*.asv
+*.autosave
+*.slxc
+*.mex*
+slprj/
+codegen/
+*_ert_rtw/
+*_grt_rtw/
+
+# --- PSIM / LTspice / simulación ---
+*.raw
+*.fft
+*.log
+
+# --- Autodesk Eagle / Fusion (respaldos) ---
+*.b#?
+*.s#?
+*.l#?
+*.b$?
+*.s$?
+eagle.epf
+
+# --- Firmware (STM32CubeIDE / PlatformIO) ---
+Debug/
+Release/
+build/
+.pio/
+*.elf
+*.bin
+*.hex
+*.map
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# --- Editores ---
+.vscode/
+.idea/
+
+# --- Secretos (nunca subir) ---
+.env
+*.key
+*.pem
+credentials*.json
+
+# --- Material institucional y de evaluación (no público) ---
+*Plantilla Valoraci*
+*Plantilla Informe*
+Guía técnica*
